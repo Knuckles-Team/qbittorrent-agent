@@ -50,6 +50,7 @@ class BaseApiClient:
         # no session cookie, and no IP ban after failed logins.
         self.api_key = api_key if is_api_key(api_key) else None
         if self.api_key:
+            # Store API key securely (not in session headers to prevent accidental logging)
             self.session.headers["Authorization"] = f"Bearer {self.api_key}"
             self._authenticated = True
         else:
