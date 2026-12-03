@@ -90,6 +90,7 @@ def test_second_consecutive_rejection_raises_without_looping():
 
 
 @pytest.mark.spec("CONN-QBITTORRENT-AGENT-R001")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-R002")
 def test_post_also_retries_on_401():
     client, session = make_client([401, 200])
     assert client._post("torrents/pause", data={"hashes": "all"}) == {"ok": True}
