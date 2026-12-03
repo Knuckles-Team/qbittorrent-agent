@@ -11,7 +11,7 @@ sync:
   text_field: name
   updated_field: added_on
   doc_type: torrent
-  tool_schema_sha256: 6aaf226d4b9b1edb3572884186603a6815b3d9e5fa795aaf9348af1b13aecc82
+  tool_schema_sha256: a8b86920146a0b5ac985f6f95bc570808bed7c6b7a7a161b4981be28c72c4ab5
 governance:
   default_acl: quarantine
   identity: opaque-reference

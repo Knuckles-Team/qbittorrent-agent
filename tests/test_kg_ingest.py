@@ -16,9 +16,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
 from qbittorrent_agent.kg_ingest import (
+    CONTRACT,
     ingest_documents,
     ingest_entities,
     ingest_torrents,
@@ -28,6 +29,9 @@ from qbittorrent_agent.kg_ingest import (
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector):
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:  # noqa: V107
         return SimpleNamespace(
@@ -106,9 +110,7 @@ async def test_ingest_torrents_maps_torrent_tracker_category(ingest):
         r.record_id == "qbittorrent:Tracker:http://tracker.example/announce"
         for r in request.records
     )
-    assert any(
-        r.record_id == "qbittorrent:Category:linux" for r in request.records
-    )
+    assert any(r.record_id == "qbittorrent:Category:linux" for r in request.records)
     rel_pairs = {
         (r.source.record_id, r.target.record_id) for r in request.relationships
     }
