@@ -12,6 +12,7 @@ The shared connector SDK owns transport, TLS, and error types.
 The shared pipelines repository owns quality gates and delivery rendering.
 
 Component: Connector integration
+Part: conn.media.qbittorrent-agent — qbittorrent-agent
 Code: ../../qbittorrent_agent/api/api_client_base.py ../../tests/test_session_relogin.py
 
 ## Non-goals

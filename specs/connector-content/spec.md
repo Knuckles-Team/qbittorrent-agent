@@ -9,6 +9,7 @@ The `qbittorrent-mcp` server serves its packaged skills, prompts and ontology to
 ## Delivery mapping
 
 Component: qbittorrent-agent connector
+Part: conn.media.qbittorrent-agent — qbittorrent-agent
 
 Code: ../../qbittorrent_agent/__init__.py
 

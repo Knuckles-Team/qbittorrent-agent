@@ -1,5 +1,7 @@
 # CONN-QBITTORRENT-AGENT-SURFACE — The qBittorrent tool surface and its content
 
+Part: conn.media.qbittorrent-agent — qbittorrent-agent
+
 Owner: qbittorrent-agent. Cross-repo IDs: `CONN-ARR-MCP-SUITE-R011` (the arr apps' side of the download-client workflow).
 
 ## Purpose and user stories
