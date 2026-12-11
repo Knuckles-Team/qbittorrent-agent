@@ -254,7 +254,7 @@ def _wire(value: Any) -> Any:
 def _reason(response: requests.Response) -> str:
     try:
         text = str(response.text or "")
-    except Exception:  # noqa: BLE001 - an unreadable body still raises the status
+    except Exception:  # an unreadable body still raises the status
         return ""
     text = " ".join(text.split())
     if text.startswith("<"):
