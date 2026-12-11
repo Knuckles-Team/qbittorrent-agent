@@ -21,7 +21,6 @@ import rdflib
 import requests
 from rdflib.namespace import OWL, RDF, RDFS
 
-ID = "CONN-QBITTORRENT-AGENT-SURFACE"
 ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "qbittorrent_agent"
 CENSUS = json.loads((ROOT / "tests/fixtures/upstream_operations.json").read_text())
@@ -71,7 +70,7 @@ def served():
 # --- R001 -------------------------------------------------------------------
 
 
-@pytest.mark.spec(f"{ID}-R001")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R001")
 def test_every_upstream_operation_has_a_client_method():
     ours = _client_routes()
     upstream = {(op["verb"], op["route"]) for op in CENSUS["operations"]}
@@ -80,7 +79,7 @@ def test_every_upstream_operation_has_a_client_method():
     assert not sorted(set(ours) - upstream), "routes the upstream does not serve"
 
 
-@pytest.mark.spec(f"{ID}-R001")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R001")
 def test_every_client_method_is_served_as_a_tool(served):
     tools, _, _ = served
     for method in _client_routes().values():
@@ -91,7 +90,7 @@ def test_every_client_method_is_served_as_a_tool(served):
 # --- R002 -------------------------------------------------------------------
 
 
-@pytest.mark.spec(f"{ID}-R002")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R002")
 def test_no_action_routed_or_untyped_tool(served):
     tools, _, _ = served
     for name, tool in tools.items():
@@ -101,7 +100,7 @@ def test_no_action_routed_or_untyped_tool(served):
         assert not ({"method", "endpoint"} <= properties), name
 
 
-@pytest.mark.spec(f"{ID}-R002")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R002")
 def test_destructive_operations_ask_for_confirmation(served):
     tools, _, _ = served
     for name in (
@@ -149,7 +148,7 @@ def _api(answer, seen):
     return api
 
 
-@pytest.mark.spec(f"{ID}-R003")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R003")
 def test_a_failed_call_raises_with_qbittorrents_reason():
     from qbittorrent_agent.api import QbittorrentApiError
 
@@ -161,7 +160,7 @@ def test_a_failed_call_raises_with_qbittorrents_reason():
         api.torrents_properties(hash="0" * 40)
 
 
-@pytest.mark.spec(f"{ID}-R003")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R003")
 def test_answers_are_json_objects_and_values_travel_on_the_wire():
     seen = []
     api = _api(_Resp(200, b'[{"hash": "a"}]', "application/json"), seen)
@@ -177,7 +176,7 @@ def test_answers_are_json_objects_and_values_travel_on_the_wire():
     assert base64.b64decode(out["content_base64"]) == b"d8:announce"
 
 
-@pytest.mark.spec(f"{ID}-R003")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R003")
 def test_api_key_is_a_bearer_and_a_placeholder_falls_back_to_login(monkeypatch):
     from qbittorrent_agent.api import api_client_base as base
 
@@ -215,7 +214,7 @@ def _contract_tools(g):
     return {str(o) for o in g.objects(None, rdflib.URIRef(QBT + "toolName"))}
 
 
-@pytest.mark.spec(f"{ID}-R004")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R004")
 def test_contract_and_skill_tools_are_served(graph, served):
     tools, _, _ = served
     assert not sorted(_contract_tools(graph) - set(tools))
@@ -227,7 +226,7 @@ def test_contract_and_skill_tools_are_served(graph, served):
             assert name in tools, f"{skill.parent.name}: {name}"
 
 
-@pytest.mark.spec(f"{ID}-R004")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R004")
 def test_contract_steps_are_ordered_and_bound(graph):
     has_step = rdflib.URIRef("https://knuckles-team.github.io/ontology/core#hasStep")
     contracts = list(graph.subjects(RDF.type, rdflib.URIRef(QBT + "ToolUseContract")))
@@ -246,12 +245,12 @@ def test_contract_steps_are_ordered_and_bound(graph):
 PROMPTS = sorted(p.stem for p in (PKG / "prompts").glob("*.json"))
 
 
-@pytest.mark.spec(f"{ID}-R005")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R005")
 def test_operator_and_role_prompts_exist():
     assert {"torrent_operator", "torrent_download_monitor", "seeding_manager", "download_client_steward"} <= set(PROMPTS)
 
 
-@pytest.mark.spec(f"{ID}-R005")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R005")
 @pytest.mark.parametrize("name", PROMPTS)
 def test_prompt_is_a_complete_agent_definition(name, served, graph):
     tools, prompts, _ = served
@@ -275,7 +274,7 @@ def test_prompt_is_a_complete_agent_definition(name, served, graph):
 # --- R006 / R007 ----------------------------------------------------------------
 
 
-@pytest.mark.spec(f"{ID}-R006")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R006")
 def test_data_locations_routing_and_federation(graph):
     instance = rdflib.URIRef(QBT + "instance-qbittorrent")
     assert str(graph.value(instance, rdflib.URIRef(QBT + "urlSetting"))) == "QBITTORRENT_URL"
@@ -300,7 +299,7 @@ def _core_graph():
     return core
 
 
-@pytest.mark.spec(f"{ID}-R007")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R007")
 def test_every_class_reaches_medulla_core_without_imports(graph):
     assert list(graph.objects(None, OWL.imports)) == []
     core = _core_graph()
@@ -318,7 +317,7 @@ def test_every_class_reaches_medulla_core_without_imports(graph):
 # --- R008 -------------------------------------------------------------------------
 
 
-@pytest.mark.spec(f"{ID}-R008")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R008")
 def test_ingest_uses_core_classes_and_a_pinned_served_tool(served):
     import yaml
     from fastmcp import Client
@@ -347,7 +346,7 @@ def test_ingest_uses_core_classes_and_a_pinned_served_tool(served):
 # --- R009: the whole surface is declared; R010: version gate ------------------
 
 
-@pytest.mark.spec(f"{ID}-R009")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R009")
 def test_every_tool_is_called_by_a_contract_step():
     from qbittorrent_agent.connector_contracts import CONTRACTS
 
@@ -359,7 +358,7 @@ def test_every_tool_is_called_by_a_contract_step():
     assert not sorted(tools - called), "tools no contract calls"
 
 
-@pytest.mark.spec(f"{ID}-R010")
+@pytest.mark.spec("CONN-QBITTORRENT-AGENT-SURFACE-R010")
 def test_a_5_2_operation_on_an_older_server_refuses_with_a_typed_error():
     from qbittorrent_agent.api import QbittorrentUnsupportedError
 
