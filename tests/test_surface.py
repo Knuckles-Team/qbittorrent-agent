@@ -17,10 +17,9 @@ import re
 from pathlib import Path
 
 import pytest
+import rdflib
 import requests
-
-rdflib = pytest.importorskip("rdflib")
-from rdflib.namespace import OWL, RDF, RDFS  # noqa: E402
+from rdflib.namespace import OWL, RDF, RDFS
 
 ID = "CONN-QBITTORRENT-AGENT-SURFACE"
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,7 +143,7 @@ def _api(answer, seen):
             seen.append(("GET", url, kw))
             return answer
 
-        post = lambda self, url, **kw: (seen.append(("POST", url, kw)), answer)[1]  # noqa: E731
+        post = lambda self, url, **kw: (seen.append(("POST", url, kw)), answer)[1]
 
     api.session = Session()
     return api
