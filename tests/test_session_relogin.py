@@ -65,7 +65,7 @@ def make_client(api_statuses):
     client = BaseApiClient(
         "https://qbit.invalid",
         username="user",
-        password="test_pw",
+        password="test_pw",  # sanitizer:ignore - synthetic test placeholder, never authenticates
         tls_profile=FakeProfile(session),
     )
     return client, session
@@ -105,7 +105,7 @@ def test_public_operation_recovers_from_expired_session():
     api = QbittorrentApi(
         "https://qbit.invalid",
         username="user",
-        password="test_pw",
+        password="test_pw",  # sanitizer:ignore - synthetic test placeholder, never authenticates
         tls_profile=FakeProfile(session),
     )
     assert api.app_version() == {"ok": True}
