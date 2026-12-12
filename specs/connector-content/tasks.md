@@ -6,3 +6,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 
 - [x] T001 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R001 Default content.
 - [x] T002 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R002 Pack extends only the core ontology.
+- [ ] T003 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R003.1 Regenerate the client and the served surface from the pinned qBittorrent WebAPI routes so the 14 unbound operations are served; bound test `tests/test_surface_contracts.py::test_every_unbound_operation_is_served` (planned).
+- [ ] T004 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R003.2 Regenerate the client and the served surface from the pinned qBittorrent WebAPI routes so the 4 method-mismatched bindings match the routes' methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
