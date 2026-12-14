@@ -55,3 +55,28 @@ The fleet operator and the engine rely on this behaviour of `qbittorrent-agent`:
 |---|---|---|---|---|
 | FR-001 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+
+## Cross-connector use cases
+
+The qbittorrent-agent connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served torrent client app records do the fleet's application queries cover?
+
+- Join keys: the served torrent client app identity to the application catalog it rolls up onto.
+- OWL: :TorrentClientApp rdfs:subClassOf core:Application.
+- SHACL: every served torrent client app resolves to its declared core:Application parent.
+- UQL: SELECT ?x WHERE { ?x a qbittorrent:TorrentClientApp }.
+
+### CQ-2 Which served client instance records do the fleet's asset instance queries cover?
+
+- Join keys: the served client instance identity to the asset instance catalog it rolls up onto.
+- OWL: :ClientInstance rdfs:subClassOf core:AssetInstance.
+- SHACL: every served client instance resolves to its declared core:AssetInstance parent.
+- UQL: SELECT ?x WHERE { ?x a qbittorrent:ClientInstance }.
+
+### CQ-3 Which served save path records do the fleet's folder queries cover?
+
+- Join keys: the served save path identity to the folder catalog it rolls up onto.
+- OWL: :SavePath rdfs:subClassOf core:Folder.
+- SHACL: every served save path resolves to its declared core:Folder parent.
+- UQL: SELECT ?x WHERE { ?x a qbittorrent:SavePath }.
