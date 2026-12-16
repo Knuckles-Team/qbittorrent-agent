@@ -80,3 +80,5 @@ The qbittorrent-agent connector's served record classes join with the classes ot
 - OWL: :SavePath rdfs:subClassOf core:Folder.
 - SHACL: every served save path resolves to its declared core:Folder parent.
 - UQL: SELECT ?x WHERE { ?x a qbittorrent:SavePath }.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006; it resolves against pipelines' main when its hosting PR merges).
