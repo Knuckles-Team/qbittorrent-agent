@@ -105,27 +105,17 @@ curl -s http://localhost:8000/health        # {"status":"OK"}
 ## Configuration (environment)
 
 `qbittorrent-agent` is configured entirely from the environment. The **required**
-connection set:
+connection set (`QBITTORRENT_URL`, plus an API key or a username and password):
 
 | Var | Default | Meaning |
 |---|---|---|
 | `QBITTORRENT_URL` | Required | qBittorrent WebUI base URL |
-| `QBITTORRENT_USERNAME` | Required | WebUI user id |
-| `QBITTORRENT_PASSWORD` | Required | WebUI password |
+| `QBITTORRENT_API_KEY` | _(empty)_ | WebUI API key; set this, or a username and password |
+| `QBITTORRENT_USERNAME` | _(empty)_ | WebUI user id, used with the password when there is no API key |
+| `QBITTORRENT_PASSWORD` | _(empty)_ | WebUI password |
+| `QBITTORRENT_TLS_PROFILE` | _(empty)_ | Named `AgentConfig` TLS profile used for the qBittorrent connection |
 | `TLS_PROFILE` | _(empty)_ | Named `AgentConfig` transport-security profile; verification is mandatory |
 | `TLS_PROFILES_REF` | _(empty)_ | Runtime secret reference for the TLS profile catalog |
-
-The per-domain tool sets are toggled independently and default to enabled:
-
-| Var | Default | Tool domain |
-|---|---|---|
-| `APPTOOL` | `True` | `qbittorrent_app` |
-| `LOGTOOL` | `True` | `qbittorrent_log` |
-| `SYNCTOOL` | `True` | `qbittorrent_sync` |
-| `TRANSFERTOOL` | `True` | `qbittorrent_transfer` |
-| `TORRENTSTOOL` | `True` | `qbittorrent_torrents` |
-| `RSSTOOL` | `True` | `qbittorrent_rss` |
-| `SEARCHTOOL` | `True` | `qbittorrent_search` |
 
 Plus `HOST` / `PORT` / `TRANSPORT` for HTTP transports. The complete set, including
 telemetry (`ENABLE_OTEL`, `OTEL_*`) and access governance (`EUNOMIA_*`), is documented
