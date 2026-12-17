@@ -13,3 +13,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T007 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006 Seeding Manager agent.
 - [ ] T008 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R007 Torrent Download Monitor agent.
 - [ ] T009 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R008 Torrent Operator agent.
+- [ ] T010 [US1] CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.
