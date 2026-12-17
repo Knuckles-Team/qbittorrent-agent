@@ -38,11 +38,19 @@ The fleet operator and the engine rely on this behaviour of `qbittorrent-agent`:
 
 - **FR-001**: Default content. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Pack extends only the core ontology. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Download Client Steward agent. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R005`.
+- **FR-004**: Seeding Manager agent. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006`.
+- **FR-005**: Torrent Download Monitor agent. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R007`.
+- **FR-006**: Torrent Operator agent. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `download_client_steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R005`.
+- **SC-004**: The prompt `seeding_manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006`.
+- **SC-005**: The prompt `torrent_download_monitor` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R007`.
+- **SC-006**: The prompt `torrent_operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -55,6 +63,10 @@ The fleet operator and the engine rely on this behaviour of `qbittorrent-agent`:
 |---|---|---|---|---|
 | FR-001 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 

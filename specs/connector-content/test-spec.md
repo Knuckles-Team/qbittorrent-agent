@@ -6,6 +6,10 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py::test_default_content_surfaces` (planned) | `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. |
 | T-002 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_pack_extends_core.py` | No core term is redeclared and no retired IRI base remains. |
+| T-003 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `download_client_steward` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `seeding_manager` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `torrent_download_monitor` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `torrent_operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 
