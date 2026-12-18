@@ -224,7 +224,6 @@ None. The constitution check passed.
 - `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `qbittorrent_agent/prompts/download_client_steward.json` served by the SDK from the package.
 - `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `qbittorrent_agent/prompts/seeding_manager.json` served by the SDK from the package.
 - `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `qbittorrent_agent/prompts/torrent_download_monitor.json` served by the SDK from the package.
-- `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `qbittorrent_agent/prompts/torrent_operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

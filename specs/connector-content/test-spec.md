@@ -9,7 +9,6 @@ Governing spec: [spec.md](spec.md).
 | T-003 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `download_client_steward` has exactly one row and the row names only tools the prompt holds. |
 | T-004 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `seeding_manager` has exactly one row and the row names only tools the prompt holds. |
 | T-005 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `torrent_download_monitor` has exactly one row and the row names only tools the prompt holds. |
-| T-006 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `torrent_operator` has exactly one row and the row names only tools the prompt holds. |
 | T-007 | `CONN-QBITTORRENT-AGENT-CONNECTOR-CONTENT-R009` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Negative and boundary cases
