@@ -509,7 +509,7 @@ to just this package. Ask your agent to **"deploy `qbittorrent-agent` with agent
 
 | Install mode | Command |
 |------|---------|
-| Bare-metal, prod (PyPI) | `uvx qbittorrent-mcp` · or `uv tool install qbittorrent-agent` |
+| Bare-metal, prod (PyPI) | `uvx --from "qbittorrent-agent[mcp]" qbittorrent-mcp` · or `uv tool install qbittorrent-agent` |
 | Bare-metal, dev (editable) | `uv pip install -e ".[all]"` · or `pip install -e ".[all]"` |
 | Container, prod | deploy the pinned `${QBITTORRENT_AGENT_AGENT_IMAGE}` digest (see `docker/agent.compose.yml`) via docker-compose / podman-compose / kubernetes |
 | Container, dev (editable) | deploy `docker/compose.dev.yml` (source-mounted at `/src`; edits live on restart) |
